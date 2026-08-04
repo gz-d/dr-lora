@@ -1,11 +1,14 @@
 # DR-LoRA: Dynamic Rank LoRA for Fine-Tuning Mixture-of-Experts Models
 
 <p align="center">
+  <img src="https://img.shields.io/badge/COLM-2026-4c1.svg" alt="COLM 2026">
   <a href="https://arxiv.org/abs/2601.04823"><img src="https://img.shields.io/badge/arXiv-2601.04823-b31b1b.svg" alt="arXiv"></a>
   <a href="https://github.com/gz-d/dr-lora"><img src="https://img.shields.io/badge/GitHub-gz--d%2Fdr--lora-181717.svg" alt="GitHub"></a>
 </p>
 
-Official research code for **DR-LoRA**, a growth-based dynamic rank allocation method for parameter-efficient fine-tuning of pretrained Mixture-of-Experts (MoE) language models.
+> **Accepted at the Conference on Language Modeling (COLM) 2026.**
+
+Official research code for our COLM 2026 paper **DR-LoRA: Dynamic Rank LoRA for Fine-Tuning Mixture-of-Experts Models**, which introduces a growth-based dynamic rank allocation method for parameter-efficient fine-tuning of pretrained Mixture-of-Experts (MoE) language models.
 
 Standard LoRA assigns the same rank to every expert, even though pretrained MoE experts exhibit heterogeneous and task-dependent usage. DR-LoRA starts expert LoRA modules from a small active rank, estimates each expert's demand using routing usage and gradient-based rank importance, and periodically grows the ranks of high-saliency experts. The resulting heterogeneous rank allocation concentrates adaptation capacity on experts that matter most for the downstream task.
 
@@ -574,12 +577,14 @@ Use `<output_dir>/final_merged_model` for a standalone Hugging Face model. Paths
 
 ## Citation
 
+This paper has been accepted at **COLM 2026**. Please cite it as:
+
 ```bibtex
-@article{deng2026drlora,
-  title   = {DR-LoRA: Dynamic Rank LoRA for Fine-Tuning Mixture-of-Experts Models},
-  author  = {Deng, Guanzhi and Li, Bo and Chen, Ronghao and Liu, Xiujin and Han, Zhuo and Wang, Huacan and Wen, Lijie and Song, Linqi},
-  journal = {arXiv preprint arXiv:2601.04823},
-  year    = {2026}
+@inproceedings{deng2026drlora,
+  title     = {DR-LoRA: Dynamic Rank LoRA for Fine-Tuning Mixture-of-Experts Models},
+  author    = {Deng, Guanzhi and Li, Bo and Chen, Ronghao and Liu, Xiujin and Han, Zhuo and Wang, Huacan and Wen, Lijie and Song, Linqi},
+  booktitle = {Conference on Language Modeling (COLM)},
+  year      = {2026}
 }
 ```
 
